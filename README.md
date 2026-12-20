@@ -18,6 +18,8 @@ Open http://localhost:3000. Validate with `npx tsc --noEmit` and `npm run build`
 - `app/work/[slug]/page.tsx` — statically generated case studies.
 - `app/resume/page.tsx` — online résumé with print / save PDF.
 - `app/globals.css` — responsive visual system, accessible focus and reduced-motion behavior.
+- `components/RetroSky.tsx` — deterministic CSS starfield and perspective grid, limited to home hero and contact section.
+- `components/ScrollReveal.tsx` — progressive-enhancement project entrance effects.
 
 Actual ForgeAI screenshots are loaded from its public repository. The snippet demo image is retained from the existing portfolio assets. No artificial product screenshots, unverified performance claims or employer data are added. Project test counts are documented repository reports, not newly executed benchmarks.
 

@@ -116,3 +116,25 @@ figcaption{font-size:12px;color:var(--muted);margin-top:8px}
 .project-card:has(.project-image)>:not(.project-image){grid-column:1}
 .project-card:has(.project-image)>.text-link{margin-top:0}
 }
+
+/* Subtle retro-futurist atmosphere; decorative layers never receive input. */
+.retro-section{position:relative;isolation:isolate}
+.retro-section>:not(.retro-sky){position:relative;z-index:1}
+.retro-sky{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;user-select:none;background:radial-gradient(ellipse at 78% 57%,#203c2a55,transparent 58%)}
+.retro-stars{position:absolute;inset:0;mask-image:linear-gradient(to bottom,transparent 0%,black 12%,black 65%,transparent 93%)}
+.retro-stars span{position:absolute;display:block;background:#d3e6c6;border-radius:50%;animation:star-twinkle 7s ease-in-out infinite alternate}
+@keyframes star-twinkle{from{transform:scale(.8);filter:brightness(.7)}to{transform:scale(1.25);filter:brightness(1.35)}}
+.retro-horizon{position:absolute;left:0;right:0;bottom:0;height:45%;overflow:hidden;perspective:220px;perspective-origin:68% 0%;mask-image:linear-gradient(to bottom,transparent,black 28%,black 78%,transparent)}
+.retro-grid{position:absolute;top:-35%;left:-90%;width:280%;height:230%;transform-origin:50% 0;transform:rotateX(58deg);background-image:linear-gradient(to right,#89ba8a28 1px,transparent 1px),linear-gradient(to bottom,#89ba8a32 1px,transparent 1px);background-size:46px 46px;animation:grid-drift 16s linear infinite}
+@keyframes grid-drift{from{background-position:0 0,0 0}to{background-position:0 0,0 46px}}
+.retro-shade{position:absolute;inset:0;background:linear-gradient(90deg,#131a17f0 0%,#131a17bc 35%,#131a1726 76%),linear-gradient(0deg,#131a17 0%,transparent 23%,transparent 85%,#131a17 100%)}
+.retro-sky--compact{opacity:.64}
+.retro-sky--compact .retro-horizon{height:60%}
+.retro-section .terminal{background:#0b160ff5}
+.project-card{transition:border-color .2s,transform .4s ease,opacity .45s ease}
+.project-card.reveal-pending{opacity:0;transform:translateY(12px)}
+.project-card:focus-within{opacity:1;transform:none}
+@media(max-width:850px){.retro-shade{background:linear-gradient(90deg,#131a17d9,#131a1766),linear-gradient(0deg,#131a17 0%,transparent 25%,transparent 85%,#131a17 100%)}.retro-horizon{height:38%}.retro-grid{animation-duration:24s}}
+@media(max-width:600px){.retro-sky{opacity:.74}.retro-stars span:nth-child(2n){display:none}}
+@media(prefers-reduced-motion:reduce){.retro-stars span,.retro-grid{animation:none!important}.project-card.reveal-pending{opacity:1;transform:none}}
+@media print{.retro-sky{display:none!important}.project-card.reveal-pending{opacity:1;transform:none}}

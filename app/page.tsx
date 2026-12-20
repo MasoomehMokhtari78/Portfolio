@@ -1,5 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
+import { RetroSky } from "@/components/RetroSky";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { projects, experience, skills, github, email, type Project } from "@/lib/portfolio";
 
 function ProjectCard({ project, index }: {project: Project; index: number}) {
@@ -15,7 +17,9 @@ function ProjectCard({ project, index }: {project: Project; index: number}) {
 export default function Home() {
   const selected = [...projects.filter(p=>p.slug!=="react-snippet-ui"), ...projects.filter(p=>p.slug==="react-snippet-ui")];
   return <main className="shell" id="main">
-    <section className="hero">
+    <ScrollReveal />
+    <section className="hero retro-section">
+      <RetroSky />
       <div>
         <p className="eyebrow"><span className="status-dot"/> AI SOFTWARE ENGINEER <span className="muted">/</span> PORTFOLIO</p>
         <h1>Software engineering<br/>meets <em>applied AI.</em></h1>
@@ -42,6 +46,6 @@ export default function Home() {
       <div className="section-heading"><span className="eyebrow">03 / TOOLKIT</span><h2>What I work with</h2></div>
       <div className="skill-list">{skills.map(group=><div key={group.label}><h3>{group.label}</h3><div className="tags">{group.items.map(s=><span key={s}>{s}</span>)}</div></div>)}</div>
     </section>
-    <section id="contact" className="section contact"><p className="eyebrow">04 / CONTACT</p><h2>Get in touch.</h2><p>For software engineering, applied AI and backend opportunities, or a conversation about engineering a useful product.</p><div className="actions"><a className="button primary" href={"mailto:"+email}>Email me ↗</a><a className="button secondary" href={github}>GitHub ↗</a></div></section>
+    <section id="contact" className="section contact retro-section"><RetroSky compact /><p className="eyebrow">04 / CONTACT</p><h2>Get in touch.</h2><p>For software engineering, applied AI and backend opportunities, or a conversation about engineering a useful product.</p><div className="actions"><a className="button primary" href={"mailto:"+email}>Email me ↗</a><a className="button secondary" href={github}>GitHub ↗</a></div></section>
   </main>;
 }
