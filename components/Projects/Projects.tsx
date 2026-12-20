@@ -1,7 +1,6 @@
 "use client";
 import { Palette } from "lucide-react";
 import { motion } from "framer-motion";
-import React from "react";
 import { CardSpotlight } from "@/components/ui/card-spotlight";
 import { Button } from "../ui/button";
 import Link from "next/link";
