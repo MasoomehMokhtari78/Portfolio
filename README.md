@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Masoomeh Mokhtari — engineering portfolio
 
-## Getting Started
+A work-focused portfolio built on the existing Next.js App Router project. Includes six case-study pages, professional experience, technical skills, contact links and a print-friendly online résumé.
 
-First, run the development server:
+## Run locally
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. Validate with `npx tsc --noEmit` and `npm run build` before deployment.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `lib/portfolio.ts` — case-study content, skills and experience.
+- `app/page.tsx` — homepage.
+- `app/work/[slug]/page.tsx` — statically generated case studies.
+- `app/resume/page.tsx` — online résumé with print / save PDF.
+- `app/globals.css` — responsive visual system, accessible focus and reduced-motion behavior.
 
-## Learn More
+Actual ForgeAI screenshots are loaded from its public repository. The snippet demo image is retained from the existing portfolio assets. No artificial product screenshots, unverified performance claims or employer data are added. Project test counts are documented repository reports, not newly executed benchmarks.
 
-To learn more about Next.js, take a look at the following resources:
+The old PDF remains in the repository but is not linked in the new UI; review and replace it before offering a downloadable file.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deployment checklist
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Install dependencies, run type checking and production build.
+- Audit and update the inherited dependency versions (including Next.js) before public deployment.
+- Confirm the résumé and case-study claims with the owner.
+- Import the repository/approved branch into your hosting platform and verify screenshots and links on desktop and mobile.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+No hosting configuration, secrets or production deployment is changed by this branch.
