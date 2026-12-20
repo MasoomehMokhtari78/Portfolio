@@ -1,0 +1,20 @@
+name: Resolve patched Next.js lockfile
+on:
+  push:
+    branches: ['portfolio/engineering-case-studies']
+    paths: ['.github/workflows/resolve-next-lock.yml']
+permissions:
+  contents: read
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          cp package-lock.json /tmp/original-lock.json
+          npm install --package-lock-only --ignore-scripts --save-exact next@15.5.31 @next/eslint-plugin-next@15.5.31
+          npm install --package-lock-only --ignore-scripts --save-dev --save-exact eslint-config-next@15.5.31
+          node -e 'const a=require("/tmp/original-lock.json").packages,b=require("./package-lock.json").packages;const d={remove:Object.keys(a).filter(k=>!(k in b)),set:Object.fromEntries(Object.entries(b).filter(([k,v])=>JSON.stringify(v)!==JSON.stringify(a[k])))};const s=Buffer.from(JSON.stringify(d)).toString("base64");for(let i=0;i<s.length;i+=1500)console.log("LOCKDIFF:"+s.slice(i,i+1500))'
