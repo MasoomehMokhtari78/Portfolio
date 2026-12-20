@@ -19,7 +19,7 @@ h3{font-size:1.45rem}
 .site-header{position:sticky;top:0;background:rgba(19,26,23,.96);border-bottom:1px solid var(--line);z-index:5}
 .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .wordmark{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:bold;line-height:1.1}
-.monogram{font-family:var(--mono);font-size:30px;border:1px solid var(--line);width:46px;height:46px;display:grid;place-content:center;letter-spacing:-5px;padding-right:4px}
+.monogram{font-family:var(--mono);font-size:30px;border:1px solid var(--line);width:46px;height:46px;display:flex;align-items:center;justify-content:center;letter-spacing:-5px;padding-right:4px}
 .monogram span{display:inline;color:var(--accent)}
 .nav nav{display:flex;gap:24px;align-items:center;font-size:14px}
 .nav nav a:hover,.text-link:hover{color:var(--accent)}
@@ -108,3 +108,11 @@ figcaption{font-size:12px;color:var(--muted);margin-top:8px}
 @media(max-width:600px){.nav{flex-wrap:wrap;gap:10px;padding-block:12px}.nav nav{flex-wrap:wrap;gap:10px 16px;font-size:13px}.wordmark{font-size:12px}.monogram{width:34px;height:34px;font-size:24px}.shell{width:calc(100% - 32px)}.projects{grid-template-columns:1fr}.section{padding-block:42px}.hero{padding-block:46px}.project-card{padding:18px}.skill-list>div{grid-template-columns:1fr;gap:10px}.architecture{grid-template-columns:repeat(2,minmax(0,1fr))}.footer{flex-direction:column}.case-header{padding-top:30px}.case{padding-top:28px}.hero h1 br{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{ :root{color-scheme:light;--text:#111;--muted:#333;--accent:#18532e;--line:#ccc}body{background:white;color:#111;font-size:11pt}.site-header,.footer,.resume-tools,.skip{display:none!important}.resume{width:100%;padding:0}.resume section{break-inside:avoid}.resume h1{font-size:25pt}.resume h2{font-size:15pt}.resume a{text-decoration:none} }
+
+/* Screenshots get room to breathe instead of forcing an empty paired card. */
+@media(min-width:701px){
+.project-card:has(.project-image){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start;align-content:center;column-gap:28px;row-gap:14px}
+.project-card:has(.project-image)>.project-image{grid-column:2;grid-row:1/span 5;align-self:center}
+.project-card:has(.project-image)>:not(.project-image){grid-column:1}
+.project-card:has(.project-image)>.text-link{margin-top:0}
+}

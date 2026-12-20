@@ -13,7 +13,7 @@ function ProjectCard({ project, index }: {project: Project; index: number}) {
   </article>;
 }
 export default function Home() {
-  const personal = projects.filter(p=>p.slug!=="business-automation");
+  const selected = [...projects.filter(p=>p.slug!=="react-snippet-ui"), ...projects.filter(p=>p.slug==="react-snippet-ui")];
   return <main className="shell" id="main">
     <section className="hero">
       <div>
@@ -29,7 +29,7 @@ export default function Home() {
     </section>
     <section id="work" className="section">
       <div className="section-heading"><span className="eyebrow">01 / PROJECTS</span><h2>Selected work</h2><p>Real implementations, engineering choices and evidence. Each project has its own technical case study.</p></div>
-      <div className="projects">{personal.map((project,index)=><ProjectCard key={project.slug} project={project} index={index}/>)}</div>
+      <div className="projects">{selected.map((project,index)=><ProjectCard key={project.slug} project={project} index={index}/>)}</div>
     </section>
     <section id="experience" className="section">
       <div className="section-heading"><span className="eyebrow">02 / EXPERIENCE</span><h2>From product interfaces<br/>to AI systems.</h2><p>My work combines software engineering with understanding how teams actually operate.</p></div>
